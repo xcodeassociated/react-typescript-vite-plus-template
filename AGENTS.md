@@ -61,6 +61,11 @@ Verified flows: login/logout redirect, silent-SSO restore, counter persistence, 
 - The console must be clean during the E2E run; the only acceptable noise is Keycloak's silent-SSO iframe sandbox warning.
 - At handoff, report the E2E evidence (flows, viewport sizes, console state) alongside the unit-test results.
 
+## After Cloning — CI Secrets & First CI Run
+
+- The docker publish workflow requires GitHub repo secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`, `VITE_APP_DOMAIN`, `VITE_APP_KEYCLOAK_URL`, `VITE_APP_BACKEND_URL`. **Ask the human to set them** (`gh secret set …`) after cloning/creating-from-template — never guess values or skip this.
+- After the first push, confirm CI actually passed (`gh run list` / `gh run watch`). On failure, read the workflow logs and fix the cause — missing secrets show up as `Login to Docker Hub: Username and password required`, and missing `VITE_APP_*` fail the `create-envfile` step (`fail_on_empty`). Never hand off with red CI unexplained.
+
 ## Keeping This File Current
 
 Update this guide in the same change whenever commands, tooling wiring, provider/auth patterns, lint config, or the dev-infra topology change; verify any documented command by running it.
