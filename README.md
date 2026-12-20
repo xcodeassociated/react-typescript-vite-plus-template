@@ -107,13 +107,13 @@ docker run --rm -p 3000:80 react-typescript-vite-plus-template
 
 The docker publish pipeline runs on every push to `main`/`release/*` and **fails without repository secrets**. Set them before or right after the first push:
 
-| Secret | Purpose |
-|---|---|
-| `DOCKERHUB_USERNAME` | Docker Hub login for publishing |
-| `DOCKERHUB_TOKEN` | Docker Hub access token (Read & Write scope) |
-| `VITE_APP_DOMAIN` | Production app URL, baked into `.env.production` |
-| `VITE_APP_KEYCLOAK_URL` | Production Keycloak URL |
-| `VITE_APP_BACKEND_URL` | Production backend URL |
+| Secret                  | Purpose                                          |
+| ----------------------- | ------------------------------------------------ |
+| `DOCKERHUB_USERNAME`    | Docker Hub login for publishing                  |
+| `DOCKERHUB_TOKEN`       | Docker Hub access token (Read & Write scope)     |
+| `VITE_APP_DOMAIN`       | Production app URL, baked into `.env.production` |
+| `VITE_APP_KEYCLOAK_URL` | Production Keycloak URL                          |
+| `VITE_APP_BACKEND_URL`  | Production backend URL                           |
 
 Set via GitHub → Settings → Secrets and variables → Actions, or `gh secret set <NAME>` from inside the repo. Also **retarget the published image name** in `.github/workflows/docker.yml` if you change the repo name — it uses `docker.io/${{ github.repository }}`, so a clone that renames itself publishes a new image automatically.
 
